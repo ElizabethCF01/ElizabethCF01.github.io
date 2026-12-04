@@ -89,7 +89,7 @@ export const experience: Job[] = [
   {
     company: "Napptilus Tech Labs",
     role: "Full Stack Developer",
-    start: "Dec 2022",
+    start: "Jan 2023",
     end: "Present",
     projects: [
       {
@@ -126,7 +126,7 @@ export const experience: Job[] = [
         name: "Nappai",
         tags: ["Astro", "React", "AI"],
         summary:
-          "Built the public-facing frontend for an AI platform with Astro and React, focused on performance and polish.",
+          "Maintained the public-facing frontend of an AI platform built with Astro and React, keeping it fast and polished.",
       },
       {
         name: "Stage in Home",
@@ -145,12 +145,12 @@ export const experience: Job[] = [
     projects: [
       {
         name: "NatureCounts (Birds Canada)",
-        tags: ["Vue.js", "Data viz"],
+        tags: ["JavaScript", "jQuery", "Data viz"],
         summary:
-          "Contributed to one of the world's largest biodiversity data repositories, developing interactive data visualization interfaces for ornithological research used by scientists globally.",
+          "Contributed to one of the world's largest biodiversity data repositories, developing interactive data visualization interfaces for ornithological research used by scientists globally, with JavaScript, jQuery and JSP on a Java platform.",
       },
     ],
-    stack: ["Vue.js", "Vuex", "JavaScript", "Bootstrap"],
+    stack: ["JavaScript", "HTML", "jQuery", "JSP", "Java"],
   },
 ];
 

@@ -1,0 +1,476 @@
+<!doctype html>
+<!--
+  Source of public/elizabeth-calzadilla-cv.pdf (one A4 page). Keep it in sync with
+  docs/cv.md and src/data/cv.ts. To rebuild the PDF with Chrome or Chromium:
+
+    "<chrome>" --headless=new --no-pdf-header-footer \
+      --print-to-pdf=public/elizabeth-calzadilla-cv.pdf "file://$PWD/docs/cv.html"
+
+  Then check it's still one page (pdfinfo public/elizabeth-calzadilla-cv.pdf).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Elizabeth Calzadilla · CV</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      :root {
+        --ink: #1e2235;
+        --text: #4a5068;
+        --muted: #8b90a0;
+        --line: #e3e6ee;
+        --green: #0e7c5a;
+        --mint: #effaf5;
+        --mint-line: #bfe6d5;
+        --orange: #c2571a;
+        --card: #f7f8fb;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --mono: Menlo, "DejaVu Sans Mono", Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        padding: 22px 30px 18px;
+        font-family: var(--sans);
+        font-size: 10.5px;
+        line-height: 1.45;
+        color: var(--text);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      b {
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      /* header */
+      header {
+        display: grid;
+        grid-template-columns: 1fr 200px;
+        gap: 28px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      h1 {
+        font-family: var(--serif);
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.5px;
+        color: var(--ink);
+      }
+      h1 span {
+        display: block;
+        color: var(--green);
+      }
+      .tagline {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 14px 0 12px;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        color: var(--text);
+      }
+      .role {
+        padding: 5px 10px;
+        letter-spacing: 2px;
+        color: var(--green);
+        background: var(--mint);
+        border: 1px solid var(--mint-line);
+        border-radius: 2px;
+      }
+      .summary {
+        font-size: 10.5px;
+        line-height: 1.6;
+      }
+      .contact {
+        list-style: none;
+        display: grid;
+        gap: 9px;
+        align-content: start;
+        font-size: 9.5px;
+      }
+      .contact li {
+        display: grid;
+        grid-template-columns: 22px 1fr;
+        align-items: center;
+        gap: 9px;
+      }
+      .icon {
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+      }
+      .icon svg {
+        width: 11px;
+        height: 11px;
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* highlight cards */
+      .highlights {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 18px 0 20px;
+      }
+      .card {
+        padding: 9px 10px 8px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-top: 2px solid var(--accent);
+        border-radius: 6px;
+      }
+      .label {
+        font-family: var(--mono);
+        font-size: 7.5px;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .card h3 {
+        margin: 3px 0 2px;
+        font-family: var(--serif);
+        font-size: 12.5px;
+        color: var(--ink);
+      }
+      .card:first-child h3 {
+        color: var(--orange);
+      }
+      .card p {
+        font-size: 8.5px;
+      }
+
+      /* columns */
+      main {
+        display: grid;
+        grid-template-columns: 1fr 216px;
+        gap: 30px;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 10px;
+        font-family: var(--mono);
+        font-size: 8px;
+        font-weight: 400;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h2::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--line);
+      }
+      section + section {
+        margin-top: 20px;
+      }
+
+      .job + .job {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .job h3 {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .dates {
+        font-family: var(--mono);
+        font-size: 8.5px;
+        letter-spacing: 0.6px;
+        color: var(--muted);
+      }
+      .job-role {
+        margin: 4px 0 7px;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        color: var(--green);
+      }
+      .bullets {
+        list-style: none;
+        display: grid;
+        gap: 6px;
+      }
+      .bullets li {
+        position: relative;
+        padding-left: 17px;
+        font-size: 9.8px;
+      }
+      .bullets li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--green);
+      }
+      .bullets strong {
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 9px;
+      }
+      .chip {
+        padding: 2px 6px;
+        font-family: var(--mono);
+        font-size: 8.4px;
+        color: var(--text);
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+      }
+      .chip.key {
+        color: var(--green);
+        background: var(--mint);
+        border-color: var(--mint-line);
+      }
+      .skill-group + .skill-group {
+        margin-top: 11px;
+      }
+      .skill-group .label {
+        font-weight: 700;
+        color: var(--green);
+      }
+      .skill-group .chips {
+        margin-top: 5px;
+      }
+
+      .degree {
+        padding: 9px 11px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-left: 2px solid var(--ink);
+        border-radius: 6px;
+      }
+      .degree + .degree {
+        margin-top: 9px;
+      }
+      .degree h3 {
+        font-size: 10.5px;
+        color: var(--ink);
+      }
+      .school {
+        margin: 2px 0 4px;
+        font-family: var(--mono);
+        font-size: 8.5px;
+        color: var(--green);
+      }
+      .degree ul {
+        list-style: none;
+        font-size: 9px;
+      }
+      .degree li {
+        padding-left: 10px;
+        text-indent: -10px;
+      }
+      .degree li::before {
+        content: "·";
+        margin-right: 6px;
+        color: var(--muted);
+      }
+
+      .languages {
+        display: grid;
+      }
+      .languages div {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        font-size: 9.5px;
+        color: var(--ink);
+      }
+      .languages div + div {
+        border-top: 1px solid var(--line);
+      }
+      .languages span {
+        font-family: var(--mono);
+        font-size: 8.5px;
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Elizabeth <span>Calzadilla</span></h1>
+        <p class="tagline"><span class="role">SOFTWARE ENGINEER</span> 5+ years exp. · ICPC World Finalist</p>
+        <p class="summary">
+          Software engineer with a <b>competitive programming background (ICPC World Finals)</b> and 5+ years
+          shipping production software. Currently frontend on <b>zara.com</b>, one of the world's largest
+          e-commerce platforms. I care deeply about performance and accessibility at scale, and have delivered
+          full stack work with .NET and Node across earlier projects.
+        </p>
+      </div>
+      <ul class="contact">
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" /></svg></span>
+          <a href="tel:+34608567163">(+34) 608 567 163</a>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg></span>
+          <a href="mailto:elizabethcalzadillafernandez@gmail.com">elizabethcalzadilla<br />fernandez@gmail.com</a>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" /></svg></span>
+          <a href="https://github.com/ElizabethCF01">github.com/ElizabethCF01</a>
+        </li>
+        <li>
+          <span class="icon">in</span>
+          <a href="https://linkedin.com/in/elizabethcalzadilla-fernandez">linkedin.com/in/elizabeth-<br />calzadilla-fernandez</a>
+        </li>
+        <li>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg></span>
+          Barcelona, Spain
+        </li>
+      </ul>
+    </header>
+
+    <div class="highlights">
+      <div class="card" style="--accent: var(--orange)">
+        <p class="label">Competitive programming</p>
+        <h3>ICPC World Finalist</h3>
+        <p>46th World Finals · Luxor, Egypt</p>
+      </div>
+      <div class="card" style="--accent: var(--green)">
+        <p class="label">Education</p>
+        <h3>Double M.Sc.</h3>
+        <p>Frontend Dev &amp; Computer Science · Harbour.Space</p>
+      </div>
+      <div class="card" style="--accent: #3fb8af">
+        <p class="label">Shipping at scale</p>
+        <h3>zara.com</h3>
+        <p>Frontend on one of the world's largest e-commerce sites</p>
+      </div>
+    </div>
+
+    <main>
+      <div>
+        <section>
+          <h2>Experience</h2>
+          <article class="job">
+            <div class="job-head"><h3>Napptilus Tech Labs</h3><span class="dates">Jan 2023 - Present</span></div>
+            <p class="job-role">Full Stack Developer</p>
+            <ul class="bullets">
+              <li><strong>Zara.com / Inditex</strong>: Develop and maintain the official zara.com storefront and <strong>6+ internal repositories</strong> for a platform serving millions of users daily. Worked extensively on <strong>accessibility improvements</strong> to make the shopping experience usable for customers with disabilities, and on performance-critical interfaces at scale.</li>
+              <li><strong>Slalom</strong>: Owned the <strong>migration from Vue to Nuxt</strong>, modernizing the codebase and improving rendering performance. Led development of the back office and backend services with .NET 8 / C#, delivering the full stack end to end.</li>
+              <li><strong>Napptilus corporate site</strong>: Led design and development of the company's own website, improving <strong>SEO and load performance</strong> while modernizing the brand presence with motion design and animations.</li>
+              <li><strong>TrackCO2</strong>: Built a B2B platform connecting companies with carbon credit project developers, implementing real-time dashboards and document verification flows to guarantee full traceability of environmental assets.</li>
+              <li><strong>Federació Catalana d'Hípica</strong>: Built the backend for the Catalan Equestrian Federation's platform with <strong>Node.js</strong>, developing APIs and server-side logic.</li>
+              <li><strong>Nappai</strong>: Maintained the public-facing frontend of an AI platform built with Astro and React, keeping it fast and polished.</li>
+              <li><strong>Stage in Home</strong>: Full stack work on an AI-powered virtual home staging tool: frontend plus backend services and APIs with .NET 8 / C#, integrating image generation pipelines and property management workflows.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip key">Vue.js</span><span class="chip key">Nuxt.js</span><span class="chip key">React</span><span class="chip key">TypeScript</span><span class="chip">Redux Toolkit</span><span class="chip">Pinia</span><span class="chip">Astro</span><span class="chip">Strapi</span><span class="chip">Nest.js</span><span class="chip">Tailwind</span><span class="chip key">.NET 6/8</span><span class="chip key">C#</span>
+            </div>
+          </article>
+          <article class="job">
+            <div class="job-head"><h3>Luna Geoespacial</h3><span class="dates">Aug 2021 - Sep 2022</span></div>
+            <p class="job-role">Frontend Developer</p>
+            <ul class="bullets">
+              <li><strong>NatureCounts (Birds Canada)</strong>: Contributed to one of the world's largest biodiversity data repositories, developing interactive data visualization interfaces for ornithological research used by scientists globally, with <strong>JavaScript, jQuery and JSP</strong> on a Java platform.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip key">JavaScript</span><span class="chip">HTML</span><span class="chip key">jQuery</span><span class="chip">JSP</span><span class="chip">Java</span>
+            </div>
+          </article>
+        </section>
+
+        <section>
+          <h2>Beyond work</h2>
+          <article class="job">
+            <div class="job-head"><h3>Competitive Programming</h3></div>
+            <p class="job-role">ICPC World Finalist · UCI Team</p>
+            <ul class="bullets">
+              <li>Competed at the <strong>46th ICPC World Finals</strong>, after years of training in algorithms, data structures and problem-solving under pressure.</li>
+              <li><strong>Leagues of Code</strong> (2026): taught programming to children weekly; breaking down complex concepts is a skill that transfers directly to technical communication.</li>
+            </ul>
+          </article>
+        </section>
+      </div>
+
+      <aside>
+        <section>
+          <h2>Skills</h2>
+          <div class="skill-group">
+            <p class="label">CS Fundamentals</p>
+            <div class="chips"><span class="chip key">Algorithms</span><span class="chip key">Data Structures</span><span class="chip">Dynamic Programming</span><span class="chip">C++</span><span class="chip">Python</span></div>
+          </div>
+          <div class="skill-group">
+            <p class="label">Frontend</p>
+            <div class="chips"><span class="chip key">React</span><span class="chip key">Vue.js</span><span class="chip key">TypeScript</span><span class="chip">Nuxt.js</span><span class="chip">Astro</span><span class="chip">Quasar</span><span class="chip">Tailwind</span><span class="chip key">Accessibility (a11y)</span><span class="chip">SEO &amp; Performance</span><span class="chip">Redux Toolkit</span><span class="chip">Zustand</span><span class="chip">Pinia</span><span class="chip">Vuex</span></div>
+          </div>
+          <div class="skill-group">
+            <p class="label">Backend &amp; Data</p>
+            <div class="chips"><span class="chip key">.NET 6/8</span><span class="chip key">C#</span><span class="chip">Node.js</span><span class="chip">Nest.js</span><span class="chip">Strapi</span><span class="chip">Laravel</span><span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span></div>
+          </div>
+          <div class="skill-group">
+            <p class="label">Tools</p>
+            <div class="chips"><span class="chip">Git / GitHub</span><span class="chip">Claude Code</span><span class="chip">Figma</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Education</h2>
+          <div class="degree">
+            <h3>Double M.Sc.</h3>
+            <p class="school">Harbour.Space University</p>
+            <ul><li>Frontend Development</li><li>Computer Science</li><li>Barcelona, Spain</li></ul>
+          </div>
+          <div class="degree">
+            <h3>Computer Science Engineering</h3>
+            <p class="school">Universidad de las Ciencias Informáticas</p>
+            <ul><li>ICPC World Finals participant, 46th edition, Luxor</li><li>Programming team member &amp; competitor</li></ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Languages</h2>
+          <div class="languages">
+            <div>Spanish <span>Native</span></div>
+            <div>English <span>C1 / Advanced (EF SET)</span></div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

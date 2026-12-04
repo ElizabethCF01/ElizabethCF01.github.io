@@ -21,14 +21,14 @@ Software engineer with a competitive programming background (ICPC World Finals) 
 ## Experience
 
 ### Napptilus Tech Labs: Full Stack Developer
-*Dec 2022 – Present*
+*Jan 2023 – Present*
 
 - **Zara.com / Inditex**: Develop and maintain the official zara.com storefront and 6+ internal repositories for a platform serving millions of users daily. Worked extensively on accessibility improvements to make the shopping experience usable for customers with disabilities, and on performance-critical interfaces at scale.
 - **Slalom**: Owned the migration from Vue to Nuxt, modernizing the codebase and improving rendering performance. Led development of the back office and backend services with .NET 8 / C#, delivering the full stack end to end.
 - **Napptilus corporate site**: Led design and development of the company's own website, improving SEO and load performance while modernizing the brand presence with motion design and animations.
 - **TrackCO2**: Built a B2B platform connecting companies with carbon credit project developers, implementing real-time dashboards and document verification flows to guarantee full traceability of environmental assets.
 - **Federació Catalana d'Hípica**: Built the backend for the Catalan Equestrian Federation's platform with Node.js, developing APIs and server-side logic.
-- **Nappai**: Built the public-facing frontend for an AI platform with Astro and React, focused on performance and polish.
+- **Nappai**: Maintained the public-facing frontend of an AI platform built with Astro and React, keeping it fast and polished.
 - **Stage in Home**: Full stack work on an AI-powered virtual home staging tool: frontend plus backend services and APIs with .NET 8 / C#, integrating image generation pipelines and property management workflows.
 
 **Stack:** Vue.js, Nuxt.js, React, TypeScript, Redux Toolkit, Pinia, Astro, Strapi, Nest.js, Tailwind, .NET 6/8, C#
@@ -36,9 +36,9 @@ Software engineer with a competitive programming background (ICPC World Finals) 
 ### Luna Geoespacial: Frontend Developer
 *Aug 2021 – Sep 2022*
 
-- **NatureCounts (Birds Canada)**: Contributed to one of the world's largest biodiversity data repositories, developing interactive data visualization interfaces for ornithological research used by scientists globally.
+- **NatureCounts (Birds Canada)**: Contributed to one of the world's largest biodiversity data repositories, developing interactive data visualization interfaces for ornithological research used by scientists globally, with JavaScript, jQuery and JSP on a Java platform.
 
-**Stack:** Vue.js, Vuex, JavaScript, Bootstrap
+**Stack:** JavaScript, HTML, jQuery, JSP, Java
 
 ## Beyond Work
 
