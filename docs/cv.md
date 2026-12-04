@@ -26,7 +26,7 @@ Software engineer with a competitive programming background (ICPC World Finals) 
 - **Zara.com / Inditex**: Develop and maintain the official zara.com storefront and 6+ internal repositories for a platform serving millions of users daily. Worked extensively on accessibility improvements to make the shopping experience usable for customers with disabilities, and on performance-critical interfaces at scale.
 - **Slalom**: Owned the migration from Vue to Nuxt, modernizing the codebase and improving rendering performance. Led development of the back office and backend services with .NET 8 / C#, delivering the full stack end to end.
 - **Napptilus corporate site**: Led design and development of the company's own website, improving SEO and load performance while modernizing the brand presence with motion design and animations.
-- **TrackCO2**: Built a B2B platform connecting companies with carbon credit project developers, implementing real-time dashboards and document verification flows to guarantee full traceability of environmental assets.
+- **TrackCO2**: Frontend work on the landing page of a B2B platform that connects companies with carbon credit project developers.
 - **Federació Catalana d'Hípica**: Built the backend for the Catalan Equestrian Federation's platform with Node.js, developing APIs and server-side logic.
 - **Nappai**: Maintained the public-facing frontend of an AI platform built with Astro and React, keeping it fast and polished.
 - **Stage in Home**: Full stack work on an AI-powered virtual home staging tool: frontend plus backend services and APIs with .NET 8 / C#, integrating image generation pipelines and property management workflows.

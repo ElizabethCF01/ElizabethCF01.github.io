@@ -112,9 +112,9 @@ export const experience: Job[] = [
       },
       {
         name: "TrackCO2",
-        tags: ["B2B", "Real-time dashboards"],
+        tags: ["Frontend", "Landing page"],
         summary:
-          "Built a B2B platform connecting companies with carbon credit project developers, implementing real-time dashboards and document verification flows to guarantee full traceability of environmental assets.",
+          "Frontend work on the landing page of a B2B platform that connects companies with carbon credit project developers.",
       },
       {
         name: "Federació Catalana d'Hípica",
